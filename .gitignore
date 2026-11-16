@@ -1,0 +1,6 @@
+# 各目录是独立仓库，不纳入组织 profile 仓库
+/game-server/
+/game-admin/
+/reverse-notes/
+/build-config/
+/.idea/
