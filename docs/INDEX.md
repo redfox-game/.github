@@ -1,0 +1,68 @@
+# 知识索引
+
+> 全项目唯一的文档入口。只放链接与一句话说明，不复述内容。
+> 协议字段以 `game-server/proto/` 与 `game-server/app/protocol/schema/` 为真源。
+
+## 1. 先看这里
+
+| 想了解 | 去哪 |
+|---|---|
+| 项目是什么、怎么串起来 | [根 README](../README.md)、[AGENTS.md](../AGENTS.md) |
+| 完整架构与服务链路 | [game-server/docs/architecture.md](../game-server/docs/architecture.md) |
+| 客户端 / 服务端端口矩阵 | [game-server/docs/client-server-compare.md](../game-server/docs/client-server-compare.md) |
+| 术语（GBS/TDR/pebble/TConnd/ifs…） | 待建 `docs/glossary.md` |
+
+## 2. 协议
+
+| 协议 | 结论文档 | 代码真源 | 抓包 |
+|---|---|---|---|
+| GBS 帧 / TDR / 尾块 AES | [game-server/docs/protocols/gbs-update.md](../game-server/docs/protocols/gbs-update.md) | `app/protocol/gbs/`、`Protocols/Gbs.php` | — |
+| 地址服 QueryAddrSvr（0x1001/0x4013） | [game-server/docs/protocols/gbs-update.md](../game-server/docs/protocols/gbs-update.md) | `app/service/update/addr/AddrResponder.php` | — |
+| 版本服 VersionUpdate | [game-server/docs/protocols/gbs-update.md](../game-server/docs/protocols/gbs-update.md) | `app/protocol/schema/VersionSchema.php` | — |
+| 目录服 DirService（Thrift） | [reverse-notes/tdir.md](../reverse-notes/tdir.md) | `app/protocol/schema/DirSchema.php` | — |
+| 443 RemoteConfig | [game-server/docs/protocols/http.md](../game-server/docs/protocols/http.md) | `app/service/http/CloudCtrlService.php` | — |
+| 8000 更新清单 | [game-server/docs/protocols/http.md](../game-server/docs/protocols/http.md) | `app/service/http/FileServerService.php` | — |
+| 游戏服 TConnd（`33 66`） | [game-server/docs/game-gateway.md](../game-server/docs/game-gateway.md) | `app/protocol/tconnd/` | — |
+| Protobuf 代码生成 | [game-server/docs/protocols/protobuf.md](../game-server/docs/protocols/protobuf.md) | `proto/` | — |
+| 上行命令总表 | [reverse-notes/lua-analysis/uplink-commands.md](../reverse-notes/lua-analysis/uplink-commands.md) | — | — |
+| 消息 ID 全表（C2G 522 / G2C 805） | [reverse-notes/ref-impl/messages/msg_ids.md](../reverse-notes/ref-impl/messages/msg_ids.md) | — | — |
+
+## 3. 客户端逆向
+
+| 主题 | 去哪 |
+|---|---|
+| Lua 框架 / 模块 / 文件表 | `reverse-notes/lua-analysis/README.md`、`modules.md`、`files.md` |
+| 登录与账号（C2G） | `reverse-notes/lua-analysis/c2g-analysis.md`、`deep/02-login-account.md` |
+| 战斗 / 社交 / 经济 / 成长 / PVP / 剧情 | `reverse-notes/lua-analysis/deep/` |
+| `.ifs` 解包/打包 | `reverse-notes/ifs/README.md` |
+| `.eifs` 封装 | `reverse-notes/eifs/README.md` |
+| VFS（`data*.bytes`） | `reverse-notes/vfs/README.md` |
+| AssetBundle | `reverse-notes/assetbundle/README.md` |
+| 第三方单机版参考（协议速览/缺口/已证伪路径） | `reverse-notes/ref-impl/README.md` |
+| 配置表解析与派生脚本 | `reverse-notes/ref-impl/scripts/` |
+
+## 4. 服务端运维
+
+| 主题 | 去哪 |
+|---|---|
+| 本地运行、端口、测试 | `game-server/README.md`、`game-server/docs/operations.md` |
+| 数据库与迁移 | `game-server/docs/database.md` |
+| 账号 / 令牌 / 云存档 | `game-server/docs/account.md` |
+| 架构 / 协议分层 / DI 约定 | `game-server/docs/architecture.md` |
+| AI 开发规则 | `game-server/AGENTS.md` |
+
+## 5. 调试入口
+
+| 目的 | 命令 / 文件 |
+|---|---|
+| 跑全部测试 | `cd game-server && composer test` |
+| 起全部 TCP/HTTP 进程 | `cd game-server && php windows.php` |
+| 代码风格检查 | `cd game-server && composer cs:check` |
+| 证书（设备需信任 `ca.crt`） | `game-server/resource/certs/` |
+
+## 6. 待补文档（规划）
+
+- [ ] `docs/glossary.md` 术语表
+- [ ] `docs/onboarding.md` 新机器 30 分钟跑起来
+- [ ] `reverse-notes/docs/protocols/` 统一收纳协议结论
+- [ ] `game-server/docs/decisions/` ADR

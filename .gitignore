@@ -5,3 +5,9 @@
 /client-mod/
 /build-config/
 /.idea/
+
+# DBHub 本地配置（含明文数据库口令，不入库）
+/dbhub.toml
+
+# 联调过程的临时产物（解包/探针包 data*.bytes 等，70MB+）
+/2026-11-22/
