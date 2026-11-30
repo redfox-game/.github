@@ -10,6 +10,9 @@
 | 项目是什么、怎么串起来 | [根 README](../README.md)、[AGENTS.md](../AGENTS.md) |
 | 完整架构与服务链路 | [game-server/docs/architecture.md](../game-server/docs/architecture.md) |
 | 客户端 / 服务端端口矩阵 | [game-server/docs/client-server-compare.md](../game-server/docs/client-server-compare.md) |
+| **目录与分层规范** | [standards/structure.md](standards/structure.md) |
+| **编码规范** | [standards/coding.md](standards/coding.md) |
+| **Git / 分支 / PR 规范** | [standards/git.md](standards/git.md) |
 | 术语（GBS/TDR/pebble/TConnd/ifs…） | 待建 `docs/glossary.md` |
 
 ## 2. 协议
@@ -22,6 +25,7 @@
 | 目录服 DirService（Thrift） | [reverse-notes/tdir.md](../reverse-notes/tdir.md) | `app/protocol/schema/DirSchema.php` | — |
 | 443 RemoteConfig | [game-server/docs/protocols/http.md](../game-server/docs/protocols/http.md) | `app/service/http/CloudCtrlService.php` | — |
 | 8000 更新清单 | [game-server/docs/protocols/http.md](../game-server/docs/protocols/http.md) | `app/service/http/FileServerService.php` | — |
+| 游戏服 C2G/G2C 全量对照 + 实现状态 | [game-server/docs/protocols/game-messages.md](../game-server/docs/protocols/game-messages.md) | `app/service/game/handler/`、`config/game_protocol.php` | — |
 | 游戏服 TConnd（`33 66`） | [game-server/docs/game-gateway.md](../game-server/docs/game-gateway.md) | `app/protocol/tconnd/` | — |
 | Protobuf 代码生成 | [game-server/docs/protocols/protobuf.md](../game-server/docs/protocols/protobuf.md) | `proto/` | — |
 | 上行命令总表 | [reverse-notes/lua-analysis/uplink-commands.md](../reverse-notes/lua-analysis/uplink-commands.md) | — | — |
