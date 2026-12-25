@@ -29,6 +29,7 @@
 | 游戏服 TConnd（`33 66`） | [game-server/docs/game-gateway.md](../game-server/docs/game-gateway.md) | `app/protocol/tconnd/` | — |
 | Protobuf 代码生成 | [game-server/docs/protocols/protobuf.md](../game-server/docs/protocols/protobuf.md) | `proto/` | — |
 | 上行命令总表 | [reverse-notes/lua-analysis/uplink-commands.md](../reverse-notes/lua-analysis/uplink-commands.md) | — | — |
+| TSS 反外挂上报（0x215 `C2G_TSS_ANTI_DATA`） | [reverse-notes/tss-anti-data.md](../reverse-notes/tss-anti-data.md) | `app/service/game/anti/TssReportParser.php` | 2026-12-24/25 日志 |
 | 消息 ID 全表（C2G 522 / G2C 805） | [reverse-notes/ref-impl/messages/msg_ids.md](../reverse-notes/ref-impl/messages/msg_ids.md) | — | — |
 
 ## 3. 客户端逆向
