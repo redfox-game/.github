@@ -11,7 +11,7 @@
 
 ```text
 APK/assets
-  └─ cloudctrl.gcloud.qq.com:443        RemoteConfig（第一跳，必须先通）
+  └─ cloudctrl.gcloud.qq.com:443        RemoteConfig（第一跳；**走官方**，本地不再应答）
   └─ gcloudgbs.com:8080/8085            地址服 QueryAddrSvr → 下发版本服地址
   └─ mtcls.qq.com:41001/41003/41005     版本服 VersionUpdate → 下发更新清单
   └─ mtcls.qq.com:41002/41004/41006     目录服 DirService → 下发服务器列表
@@ -41,7 +41,8 @@ APK/assets
 | 游戏服登录/联机 | `game-server/docs/game-gateway.md` |
 | 账号 / 数据库 | `game-server/docs/account.md`、`game-server/docs/database.md` |
 | 客户端与服务端差异矩阵 | `game-server/docs/client-server-compare.md` |
-| `.ifs` / `.eifs` / VFS / AssetBundle 格式 | `reverse-notes/{ifs,eifs,vfs,assetbundle}/README.md` |
+| `.eifs` / VFS / AssetBundle 格式 | `reverse-notes/{eifs,vfs,assetbundle}/README.md` |
+| IFS 整包打包 / 更新下发 | `client-mod/tools/ifs/`、`client-mod/README.md` |
 | 改包后的 Lua / 资源配置 | `reverse-notes/lua-analysis/`、`reverse-notes/vfs/` |
 | 消息 ID / 第三方单机版参考 | `reverse-notes/ref-impl/README.md`、`ref-impl/messages/msg_ids.md` |
 | 跨仓库总索引 | `docs/INDEX.md` |
@@ -75,7 +76,7 @@ php windows.php          # Windows 起全部进程
 php start.php start      # Linux/macOS
 
 # 资源解包（产物不入 Git）
-python reverse-notes/ifs/scripts/ifs_unpack.py ...
+python client-mod/tools/ifs/ifs_unpack.py ...
 python reverse-notes/vfs/scripts/vfs_extract.py ...
 ```
 
@@ -91,10 +92,11 @@ python reverse-notes/vfs/scripts/vfs_extract.py ...
 - PostgreSQL / Redis 连接参数都走 `.env`（`DB_*` / `REDIS_*`，模板见 `game-server/.env.example`）；
   默认值仍是 `n100:5432` 库/用户 `redfox`、`127.0.0.1:6379`。
 - 配置里 `192.168.10.7` 仍是硬编码（待收敛为环境变量），换网络时需同步改 `config/gbs.php`、`config/fileserver.php`。
-- 客户端启动顺序：443 云控必须先起，否则客户端在第一步就超时。
+- 客户端启动顺序：443 云控是第一跳，现在**走官方**——设备侧不能劫持 `cloudctrl.gcloud.qq.com`，
+  否则会打到本地（已无 443 进程）空端口，客户端卡在拉配置。
 - MSDK 走 HTTPDNS（APK 内 `assets/MSDKConfig.ini` 的 `CLOSE_HTTPDNS=false`），
   DNS 层劫持可能被绕过；排查登录问题时优先确认请求实际落到哪个 IP。
 - MSDK 的 HTTP 客户端用 APK 自带 CA（`assets/cert/com_tencent_msdk_cacert.pem`，
   so 里硬编码 MD5 `247294da2f913ad84609b3bdd85c16f3`），**不信任本机自签证书**。
-  443 当前由 webman 直接监听。
+  本地 443 进程已删除，`ap6.ssl.msdk.qq.com` 也走官方。
 - 真腾讯 `ap6.ssl.msdk.qq.com:443` 从设备可达（实测返回 `{"ret":-505,"msg":"url error!"}` 的 HTTP 响应）。

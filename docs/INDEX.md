@@ -20,11 +20,11 @@
 | 协议 | 结论文档 | 代码真源 | 抓包 |
 |---|---|---|---|
 | GBS 帧 / TDR / 尾块 AES | [game-server/docs/protocols/gbs-update.md](../game-server/docs/protocols/gbs-update.md) | `app/protocol/gbs/`、`Protocols/Gbs.php` | — |
-| 地址服 QueryAddrSvr（0x1001/0x4013） | [game-server/docs/protocols/gbs-update.md](../game-server/docs/protocols/gbs-update.md) | `app/service/update/addr/AddrResponder.php` | — |
+| 地址服 QueryAddrSvr（0x1001/0x4013） | [game-server/docs/protocols/gbs-update.md](../game-server/docs/protocols/gbs-update.md) | `app/controller/update/addr/AddrResponder.php` | — |
 | 版本服 VersionUpdate | [game-server/docs/protocols/gbs-update.md](../game-server/docs/protocols/gbs-update.md) | `app/protocol/schema/VersionSchema.php` | — |
 | 目录服 DirService（Thrift） | [reverse-notes/tdir.md](../reverse-notes/tdir.md) | `app/protocol/schema/DirSchema.php` | — |
 | 443 RemoteConfig | [game-server/docs/protocols/http.md](../game-server/docs/protocols/http.md) | `app/service/http/CloudCtrlService.php` | — |
-| 8000 更新清单 | [game-server/docs/protocols/http.md](../game-server/docs/protocols/http.md) | `app/service/http/FileServerService.php` | — |
+| 8787 更新清单 | [game-server/docs/protocols/gbs-update.md](../game-server/docs/protocols/gbs-update.md) | `app/controller/FileServerController.php` | — |
 | 游戏服 C2G/G2C 全量对照 + 实现状态 | [game-server/docs/protocols/game-messages.md](../game-server/docs/protocols/game-messages.md) | `app/service/game/handler/`、`config/game_protocol.php` | — |
 | 游戏服 TConnd（`33 66`） | [game-server/docs/game-gateway.md](../game-server/docs/game-gateway.md) | `app/protocol/tconnd/` | — |
 | Protobuf 代码生成 | [game-server/docs/protocols/protobuf.md](../game-server/docs/protocols/protobuf.md) | `proto/` | — |
@@ -39,7 +39,6 @@
 | Lua 框架 / 模块 / 文件表 | `reverse-notes/lua-analysis/README.md`、`modules.md`、`files.md` |
 | 登录与账号（C2G） | `reverse-notes/lua-analysis/c2g-analysis.md`、`deep/02-login-account.md` |
 | 战斗 / 社交 / 经济 / 成长 / PVP / 剧情 | `reverse-notes/lua-analysis/deep/` |
-| `.ifs` 解包/打包 | `reverse-notes/ifs/README.md` |
 | `.eifs` 封装 | `reverse-notes/eifs/README.md` |
 | VFS（`data*.bytes`） | `reverse-notes/vfs/README.md` |
 | AssetBundle | `reverse-notes/assetbundle/README.md` |

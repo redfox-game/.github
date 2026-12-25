@@ -30,11 +30,11 @@
 ```
 game-server/
 ├─ app/
-│  ├─ process/                 # Workerman 进程入口（gbs_* / game / cloudctrl / fileserver）
+│  ├─ process/                 # Workerman 进程入口（gbs_* / game / webman 8787）
 │  ├─ controller/
-│  │  ├─ http/                 # 443 / 8000 / 8787：CloudCtrl、FileServer、Pay、Index
+│  │  ├─ http/                 # 8787：Pay、Account、Health、FileServer（443 云控/MSDK 已移除）
 │  │  └─ game/                 # 9100：原 handler/*，按域分文件（XxxController.php）
-│  ├─ middleware/              # PortGuard 等
+│  ├─ middleware/              # ApiAuth、ObserveRequest 等
 │  ├─ messaging/               # 分发骨架（非业务）
 │  │  ├─ MessageDispatcher.php
 │  │  ├─ HandlerRegistry.php   # 扫描 app/controller/game（递归）
