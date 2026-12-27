@@ -56,5 +56,5 @@ phpunit --testsuite unit            # 基线：105 tests / 971 assertions
 ## 6. 多仓库协作
 
 - 协议字段以 `game-server/proto` 为唯一真源；`reverse-notes` 只写结论并链接回真源。
-- 客户端改动只在 `client-mod/src`，打包脚本 `client-mod/repack.py`；产物不入库。
+- 客户端改动只在 `client-mod/src`（data1/3/4 完整解包树）；统一打包/发版走 `client-mod/tools/build.py` + 推送 `version.json` 触发 Actions；产物不入库。
 - 全局文档入口固定在 `docs/INDEX.md`（`.github` 仓库），不复述内容，只放链接。

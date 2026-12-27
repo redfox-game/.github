@@ -121,7 +121,7 @@ php tools/protocol_coverage.php                                        # 未覆�
 |---|---|---|---|
 | `game-server` | 服务端实现（协议真源） | PHP、proto、迁移、测试、工具 | 客户端资源、APK |
 | `reverse-notes` | 逆向结论 + 工具 | 文档、解包/打包脚本、结构分析 | 可运行成品、官方资源包 |
-| `client-mod` | 客户端 Lua 改动 | `src/` 解包源码、`repack.py` | 二进制容器、APK |
+| `client-mod` | 客户端 Lua 改动 + 统一资源打包 | `src/` 完整解包树、`overrides/`、`tools/build.py`、`version.json`、Actions workflow | 二进制容器、APK |
 | `docs`（`.github`） | 全局索引与规范 | `INDEX.md`、`standards/` | 业务代码 |
 | `build-config` | 构建配置 | 打包参数、签名配置（脱敏） | 密钥明文 |
 
