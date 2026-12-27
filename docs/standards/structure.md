@@ -1,6 +1,6 @@
 # 目录与分层规范
 
-> 适用范围：`game-server`、`reverse-notes`、`client-mod`、`build-config`。
+> 适用范围：`game-server`、`reverse-notes`、`client-mod`。
 > 本文是**契约**：新增文件先对照本表决定放哪里，放不下再讨论，不要就地开新目录。
 
 ## 1. 分层原则
@@ -120,10 +120,9 @@ php tools/protocol_coverage.php                                        # 未覆�
 | 仓库 | 定位 | 允许放 | 禁止放 |
 |---|---|---|---|
 | `game-server` | 服务端实现（协议真源） | PHP、proto、迁移、测试、工具 | 客户端资源、APK |
-| `reverse-notes` | 逆向结论 + 工具 | 文档、解包/打包脚本、结构分析 | 可运行成品、官方资源包 |
+| `reverse-notes` | 逆向结论 + 工具 | 文档、解包/打包脚本、结构分析、原始输入清单（`inputs/`） | 可运行成品、官方资源包 |
 | `client-mod` | 客户端 Lua 改动 + 统一资源打包 | `src/` 完整解包树、`overrides/`、`tools/build.py`、`version.json`、Actions workflow | 二进制容器、APK |
 | `docs`（`.github`） | 全局索引与规范 | `INDEX.md`、`standards/` | 业务代码 |
-| `build-config` | 构建配置 | 打包参数、签名配置（脱敏） | 密钥明文 |
 
 ## 8. 迁移阶段
 

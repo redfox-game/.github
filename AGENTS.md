@@ -28,7 +28,7 @@ APK/assets
 | `client-mod/` | `redfox-game/client-mod` | **客户端 Lua 改动真源**（`src/data{1,3,4}`）+ 全量打包链路（`tools/build.py`、`overrides/`、GitHub Actions） | Lua + Python + Actions |
 | `reverse-notes/` | `redfox-game/reverse-notes` | **逆向知识库**（协议结论、Lua 分析、IDA 记录）+ 解包/格式分析工具链 | Markdown + Python |
 | `game-admin/` | `redfox-game/game-admin` | 游戏后台管理面板（待建） | 待定 |
-| `build-config/` | `redfox-game/build-config` | 客户端输入与清单（hosts、证书、filelist）；**大文件走 Release** | 配置/脚本 |
+| `reverse-notes/inputs/` | `redfox-game/reverse-notes` | 客户端原始输入与清单（APK / 解包产物不入 Git，大文件走本地或 Release） | 配置/脚本 |
 
 ## 3. 路由表（问题 → 去哪找）
 

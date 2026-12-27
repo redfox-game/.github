@@ -8,7 +8,6 @@
 | `reverse-notes/` | `redfox-game/reverse-notes` | **逆向知识库**（协议结论、Lua 分析、IDA 记录）+ 解包/格式分析工具 |
 | `client-mod/` | `redfox-game/client-mod` | **客户端 Lua 改动真源** + 统一资源打包（data1/3/4 → ifs → Actions Release） |
 | `game-admin/` | `redfox-game/game-admin` | 游戏后台管理面板（待建） |
-| `build-config/` | `redfox-game/build-config` | 客户端输入与清单（hosts、证书、filelist）；大文件走 Release |
 
 ## 从这里开始
 
