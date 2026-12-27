@@ -1,7 +1,7 @@
 # Spec：全量 C2G 消息收发与业务逻辑补全
 
 > 状态：待评审
-> 目标仓库：`game-server/`（PHP 8.1 + webman/Workerman + PostgreSQL）
+> 目标仓库：`server/apps/gateway/`（PHP 8.1 + webman/Workerman + PostgreSQL）
 > 关联仓库：`client-res/`（客户端 Lua 真源，用来确认回调字段与时序）
 > 验证客户端版本：以 `client-res/src` 当前基线为准
 > 证据来源：`config/game_protocol.php`、`proto/external_message.proto`、`client-res/src/**`、`database/migrations/*`

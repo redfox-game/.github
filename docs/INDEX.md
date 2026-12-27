@@ -1,15 +1,15 @@
 # 知识索引
 
 > 全项目唯一的文档入口。只放链接与一句话说明，不复述内容。
-> 协议字段以 `game-server/proto/` 与 `game-server/app/protocol/schema/` 为真源。
+> 协议字段以 `server/apps/gateway/proto/` 与 `server/apps/gateway/app/protocol/schema/` 为真源。
 
 ## 1. 先看这里
 
 | 想了解 | 去哪 |
 |---|---|
 | 项目是什么、怎么串起来 | [根 README](../README.md)、[AGENTS.md](../AGENTS.md) |
-| 完整架构与服务链路 | [game-server/docs/architecture.md](../game-server/docs/architecture.md) |
-| 客户端 / 服务端端口矩阵 | [game-server/docs/client-server-compare.md](../game-server/docs/client-server-compare.md) |
+| 完整架构与服务链路 | [server/apps/gateway/docs/architecture.md](../server/apps/gateway/docs/architecture.md) |
+| 客户端 / 服务端端口矩阵 | [server/apps/gateway/docs/client-server-compare.md](../server/apps/gateway/docs/client-server-compare.md) |
 | **目录与分层规范** | [standards/structure.md](standards/structure.md) |
 | **编码规范** | [standards/coding.md](standards/coding.md) |
 | **Git / 分支 / PR 规范** | [standards/git.md](standards/git.md) |
@@ -19,15 +19,15 @@
 
 | 协议 | 结论文档 | 代码真源 | 抓包 |
 |---|---|---|---|
-| GBS 帧 / TDR / 尾块 AES | [game-server/docs/protocols/gbs-update.md](../game-server/docs/protocols/gbs-update.md) | `app/protocol/gbs/`、`Protocols/Gbs.php` | — |
-| 地址服 QueryAddrSvr（0x1001/0x4013） | [game-server/docs/protocols/gbs-update.md](../game-server/docs/protocols/gbs-update.md) | `app/controller/update/addr/AddrResponder.php` | — |
-| 版本服 VersionUpdate | [game-server/docs/protocols/gbs-update.md](../game-server/docs/protocols/gbs-update.md) | `app/protocol/schema/VersionSchema.php` | — |
+| GBS 帧 / TDR / 尾块 AES | [server/apps/gateway/docs/protocols/gbs-update.md](../server/apps/gateway/docs/protocols/gbs-update.md) | `app/protocol/gbs/`、`Protocols/Gbs.php` | — |
+| 地址服 QueryAddrSvr（0x1001/0x4013） | [server/apps/gateway/docs/protocols/gbs-update.md](../server/apps/gateway/docs/protocols/gbs-update.md) | `app/controller/update/addr/AddrResponder.php` | — |
+| 版本服 VersionUpdate | [server/apps/gateway/docs/protocols/gbs-update.md](../server/apps/gateway/docs/protocols/gbs-update.md) | `app/protocol/schema/VersionSchema.php` | — |
 | 目录服 DirService（Thrift） | [reverse-notes/tdir.md](../reverse-notes/tdir.md) | `app/protocol/schema/DirSchema.php` | — |
-| 443 RemoteConfig | [game-server/docs/protocols/http.md](../game-server/docs/protocols/http.md) | `app/service/http/CloudCtrlService.php` | — |
-| 8787 更新清单 | [game-server/docs/protocols/gbs-update.md](../game-server/docs/protocols/gbs-update.md) | `app/controller/FileServerController.php` | — |
-| 游戏服 C2G/G2C 全量对照 + 实现状态 | [game-server/docs/protocols/game-messages.md](../game-server/docs/protocols/game-messages.md) | `app/service/game/handler/`、`config/game_protocol.php` | — |
-| 游戏服 TConnd（`33 66`） | [game-server/docs/game-gateway.md](../game-server/docs/game-gateway.md) | `app/protocol/tconnd/` | — |
-| Protobuf 代码生成 | [game-server/docs/protocols/protobuf.md](../game-server/docs/protocols/protobuf.md) | `proto/` | — |
+| 443 RemoteConfig | [server/apps/gateway/docs/protocols/http.md](../server/apps/gateway/docs/protocols/http.md) | `app/service/http/CloudCtrlService.php` | — |
+| 8787 更新清单 | [server/apps/gateway/docs/protocols/gbs-update.md](../server/apps/gateway/docs/protocols/gbs-update.md) | `app/controller/FileServerController.php` | — |
+| 游戏服 C2G/G2C 全量对照 + 实现状态 | [server/apps/gateway/docs/protocols/game-messages.md](../server/apps/gateway/docs/protocols/game-messages.md) | `app/service/game/handler/`、`config/game_protocol.php` | — |
+| 游戏服 TConnd（`33 66`） | [server/apps/gateway/docs/game-gateway.md](../server/apps/gateway/docs/game-gateway.md) | `app/protocol/tconnd/` | — |
+| Protobuf 代码生成 | [server/apps/gateway/docs/protocols/protobuf.md](../server/apps/gateway/docs/protocols/protobuf.md) | `proto/` | — |
 | 上行命令总表 | [reverse-notes/lua-analysis/uplink-commands.md](../reverse-notes/lua-analysis/uplink-commands.md) | — | — |
 | TSS 反外挂上报（0x215 `C2G_TSS_ANTI_DATA`） | [reverse-notes/tss-anti-data.md](../reverse-notes/tss-anti-data.md) | `app/service/game/anti/TssReportParser.php` | 2026-12-24/25 日志 |
 | 消息 ID 全表（C2G 522 / G2C 805） | [reverse-notes/ref-impl/messages/msg_ids.md](../reverse-notes/ref-impl/messages/msg_ids.md) | — | — |
@@ -52,11 +52,11 @@
 
 | 主题 | 去哪 |
 |---|---|
-| 本地运行、端口、测试 | `game-server/README.md`、`game-server/docs/operations.md` |
-| 数据库与迁移 | `game-server/docs/database.md` |
-| 账号 / 令牌 / 云存档 | `game-server/docs/account.md` |
-| 架构 / 协议分层 / DI 约定 | `game-server/docs/architecture.md` |
-| AI 开发规则 | `game-server/AGENTS.md` |
+| 本地运行、端口、测试 | `server/apps/gateway/README.md`、`server/apps/gateway/docs/operations.md` |
+| 数据库与迁移 | `server/apps/gateway/docs/database.md` |
+| 账号 / 令牌 / 云存档 | `server/apps/gateway/docs/account.md` |
+| 架构 / 协议分层 / DI 约定 | `server/apps/gateway/docs/architecture.md` |
+| AI 开发规则 | `server/apps/gateway/AGENTS.md` |
 
 ## 5. 调试入口
 
@@ -65,11 +65,11 @@
 | 跑全部测试 | `cd game-server && composer test` |
 | 起全部 TCP/HTTP 进程 | `cd game-server && php windows.php` |
 | 代码风格检查 | `cd game-server && composer cs:check` |
-| 证书（设备需信任 `ca.crt`） | `game-server/resource/certs/` |
+| 证书（设备需信任 `ca.crt`） | `server/apps/gateway/resource/certs/` |
 
 ## 6. 待补文档（规划）
 
 - [ ] `docs/glossary.md` 术语表
 - [ ] `docs/onboarding.md` 新机器 30 分钟跑起来
 - [ ] `reverse-notes/docs/protocols/` 统一收纳协议结论
-- [ ] `game-server/docs/decisions/` ADR
+- [ ] `server/apps/gateway/docs/decisions/` ADR

@@ -28,7 +28,7 @@
 ## 3. game-server 目录
 
 ```
-game-server/
+server/apps/gateway/
 ├─ app/
 │  ├─ process/                 # Workerman 进程入口（gbs_* / game / webman 8787）
 │  ├─ controller/
@@ -119,7 +119,7 @@ php tools/protocol_coverage.php                                        # 未覆�
 
 | 仓库 | 可见性 | 定位 | 允许放 | 禁止放 |
 |---|---|---|---|---|
-| `game-server` / `game` / `game-shared` | private | 服务端（迁移中，目标 `server` monorepo） | PHP、proto、迁移、测试、工具 | 客户端资源、APK |
+| `server` | private | 服务端 monorepo：`apps/gateway` + `apps/game` + `apps/admin` + `libs/shared` | PHP、proto、迁移、测试、工具、Vue 后台源码 | 客户端资源、APK |
 | `client-res` | private | 客户端 Lua 改动 + 全量资源/IFS 打包 | `src/` 完整解包树、`overrides/`、`tools/build.py`、`version.json`、Actions workflow | 二进制容器、APK |
 | `client-apk` | private | APK 修改/签名/打包 | `build.py`、签名脚本、公开证书、校验清单 | APK 本体、私钥 |
 | `redfox-dist` | **public** | 公开分发 | `hosts`、Release 产物、checksums/校验清单、README | 源码、私钥、构建脚本 |

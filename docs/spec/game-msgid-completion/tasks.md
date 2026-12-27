@@ -89,4 +89,4 @@
 - [x] 10.2 新增 `tools/protocol_coverage.php --check` 退出码。
 - [x] 10.3 `composer test`、`composer cs:check`、`smoke_handlers.php`、`e2e_client.php` 全绿。
 - [x] 10.4 多轮 review：逐模块核对 proto 字段、required、客户端回调、DB 一致性。
-- [x] 10.5 `docs/protocols/` 补每模块结论文档。— 已更新 `game-server/docs/protocols/game-messages.md` 的「实现状态」分节（模块→handler 导航 + D7 允许名单）。
+- [x] 10.5 `docs/protocols/` 补每模块结论文档。— 已更新 `server/apps/gateway/docs/protocols/game-messages.md` 的「实现状态」分节（模块→handler 导航 + D7 允许名单）。

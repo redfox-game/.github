@@ -1,7 +1,7 @@
 # AGENTS.md — 狐妖小红娘 逆向还原工作区
 
 > AI 助手进入本工作区请先读本文件。人类入口见 [README.md](README.md) 与 [docs/INDEX.md](docs/INDEX.md)。
-> 本仓库是 GitHub 组织 `redfox-game` 的 `.github` 仓库；同级目录 `game-server/`、`reverse-notes/` 等是各自独立的 Git 仓库。
+> 本仓库是 GitHub 组织 `redfox-game` 的 `.github` 仓库；同级目录 `server/apps/gateway/`、`reverse-notes/` 等是各自独立的 Git 仓库。
 
 ## 1. 项目是什么
 
@@ -24,9 +24,7 @@ APK/assets
 | 目录（本地） | GitHub 仓库 | 可见性 | 定位 | 技术栈 |
 |---|---|---|---|---|
 | `.`（本仓库） | `redfox-game/.github` | private（待收紧） | 组织门面、跨仓库索引、全局约定 | Markdown |
-| `game-server/` | `redfox-game/game-server` | private | 更新/账号/支付服（待迁入 `server` monorepo） | PHP 8.1 + webman |
-| `game/` | `redfox-game/game` | private | 游戏服 9100（待迁入 `server` monorepo） | PHP 8.1 + webman/GatewayWorker |
-| `game-shared/` | `redfox-game/game-shared` | private | 共享 PHP 库/迁移（待迁入 `server/libs/shared`） | PHP |
+| `server/` | `redfox-game/server` | private | **服务端 monorepo**：`apps/gateway`（8085/41001/8787）+ `apps/game`（9100）+ `apps/admin`（webman+Vue 8788）+ `libs/shared` | PHP 8.1 + webman/Workerman + Vue 3 |
 | `client-res/` | `redfox-game/client-res` | private | **客户端 Lua 改动真源**（`src/data{1,3,4}`）+ 全量资源/IFS 打包与 Actions | Lua + Python + Actions |
 | `client-apk/` | `redfox-game/client-apk` | private | 客户端 APK 修改/签名/打包（原 `reverse-notes/thin-apk`） | Python + Android 工具链 |
 | `redfox-dist/` | `redfox-game/redfox-dist` | **public** | 公开产物仓库：`hosts`、APK/资源包 Release、校验清单 | 文本/Release |
@@ -38,12 +36,12 @@ APK/assets
 
 | 你要找 | 去看 |
 |---|---|
-| 协议字段定义（权威） | `game-server/proto/*.proto`、`game-server/app/protocol/schema/*.php` |
+| 协议字段定义（权威） | `server/apps/gateway/proto/*.proto`、`server/apps/gateway/app/protocol/schema/*.php` |
 | 协议逆向结论、调用链 | `reverse-notes/tdir.md`、`reverse-notes/lua-analysis/` |
-| 更新服怎么跑 | `game-server/README.md` → `game-server/docs/` |
-| 游戏服登录/联机 | `game-server/docs/game-gateway.md` |
-| 账号 / 数据库 | `game-server/docs/account.md`、`game-server/docs/database.md` |
-| 客户端与服务端差异矩阵 | `game-server/docs/client-server-compare.md` |
+| 更新服怎么跑 | `server/apps/gateway/README.md` → `server/apps/gateway/docs/` |
+| 游戏服登录/联机 | `server/apps/gateway/docs/game-gateway.md` |
+| 账号 / 数据库 | `server/apps/gateway/docs/account.md`、`server/apps/gateway/docs/database.md` |
+| 客户端与服务端差异矩阵 | `server/apps/gateway/docs/client-server-compare.md` |
 | `.eifs` / VFS / AssetBundle 格式 | `reverse-notes/{eifs,vfs,assetbundle}/README.md` |
 | IFS 整包打包 / 更新下发 / 自动发版 | `client-res/tools/build.py`、`client-res/README.md`、`client-res/.github/workflows/package-resource.yml` |
 | data1/3/4 相对原版改动 | `client-res/src/`、`git -C client-res diff baseline-1.0.83 -- src` |
@@ -61,10 +59,10 @@ APK/assets
 - 不要把 APK、`.ifs`（2.4 GB）、`data*.bytes` 提交进 Git；大文件放 GitHub Release，仓库只放 `checksums.txt` 和拉取脚本。
 - 源码仓库一律 private；公开产物只走 `redfox-dist`（`hosts` + Release 产物 + 校验清单），不放源码/私钥/构建脚本。
 - 不要提交任何 `*.key` 私钥。
-- `game-server/app/protobuf/`（含 `game/Metadata/`）是 protoc 生成物，**不要手改**，改 `proto/` 后重新生成。
+- `server/apps/gateway/app/protobuf/`（含 `game/Metadata/`）是 protoc 生成物，**不要手改**，改 `proto/` 后重新生成。
 - 不要跨仓库复制协议表；需要补充时在真源处改，另一侧只加链接。
 - 各子目录是独立仓库，根仓库只跟踪 README / AGENTS.md / docs / `.gitignore`。
-- **客户端 Lua 改动唯一入口是 `client-res/src/`（data1/data3/data4 完整解包树）**，打包/发版统一走 `client-res/tools/build.py` + GitHub Actions（推送 `version.json` 触发）；排查/修复优先改还原的服务端（`game-server/`、`game/`、`game-shared/`），不要为了绕过服务端问题随手改客户端 Lua。
+- **客户端 Lua 改动唯一入口是 `client-res/src/`（data1/data3/data4 完整解包树）**，打包/发版统一走 `client-res/tools/build.py` + GitHub Actions（推送 `version.json` 触发）；排查/修复优先改还原的服务端（`server/apps/gateway/`、`server/apps/game/`、`server/libs/shared/`），不要为了绕过服务端问题随手改客户端 Lua。
 
 ## 5. 全局约定
 
@@ -97,7 +95,7 @@ cd client-res && python tools/build.py --base-ifs base_1.0.83.0.ifs --out dist -
   - 验证解析用 `adb shell su -c "ping -c 1 <域名>"`，看是否落到 `192.168.10.8`。
 - `adb pull` 在 Git Bash 下路径会被转换，必须加 `MSYS_NO_PATHCONV=1`。
 - 设备已 root（KernelSU），可用 `adb shell su -c ...`。
-- PostgreSQL / Redis 连接参数都走 `.env`（`DB_*` / `REDIS_*`，模板见 `game-server/.env.example`）；
+- PostgreSQL / Redis 连接参数都走 `.env`（`DB_*` / `REDIS_*`，模板见 `server/apps/gateway/.env.example`）；
 - 配置里 `192.168.10.8` 仍是硬编码（待收敛为环境变量），换网络时需同步改 `config/gbs.php`、`config/fileserver.php`。
 - MSDK 走 HTTPDNS（APK 内 `assets/MSDKConfig.ini` 的 `CLOSE_HTTPDNS=false`），
   DNS 层劫持可能被绕过；排查登录问题时优先确认请求实际落到哪个 IP。

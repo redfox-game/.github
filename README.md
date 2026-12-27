@@ -4,9 +4,7 @@
 
 | 目录 | 远程仓库 | 可见性 | 定位 |
 |---|---|---|---|
-| `game-server/` | `redfox-game/game-server` | private | 服务端更新/账号/支付（待迁入 `server` monorepo） |
-| `game/` | `redfox-game/game` | private | 游戏服 9100（待迁入 `server` monorepo） |
-| `game-shared/` | `redfox-game/game-shared` | private | 服务端共享 PHP 库/迁移 |
+| `server/` | `redfox-game/server` | private | 服务端 monorepo：gateway（更新/账号/支付）+ game（9100 游戏服）+ admin（webman + Vue 后台）+ shared |
 | `client-res/` | `redfox-game/client-res` | private | 客户端 Lua 改动 + 全量资源/IFS 打包（data1/3/4 → ifs → Actions） |
 | `client-apk/` | `redfox-game/client-apk` | private | 客户端 APK 修改 / 签名 / 打包 |
 | `reverse-notes/` | `redfox-game/reverse-notes` | private | **逆向知识库** + 分析工具 + 原始输入本地缓存 |
