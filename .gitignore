@@ -1,8 +1,15 @@
 # 各目录是独立仓库，不纳入组织 profile 仓库
 /game-server/
+/game/
 /game-admin/
+/game-shared/
 /reverse-notes/
-/client-mod/
+/client-res/
+/client-apk/
+/redfox-dist/
+/unity-pipeline/
+/luaharness/
+/server/
 /.idea/
 
 # DBHub 本地配置（含明文数据库口令，不入库）

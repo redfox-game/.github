@@ -21,14 +21,18 @@ APK/assets
 
 ## 2. 仓库地图
 
-| 目录（本地） | GitHub 仓库 | 定位 | 技术栈 |
-|---|---|---|---|
-| `.`（本仓库） | `redfox-game/.github` | 组织门面、跨仓库索引、全局约定 | Markdown |
-| `game-server/` | `redfox-game/game-server` | 服务端实现 + **协议真源**（proto / schema） | PHP 8.1 + webman/Workerman |
-| `client-mod/` | `redfox-game/client-mod` | **客户端 Lua 改动真源**（`src/data{1,3,4}`）+ 全量打包链路（`tools/build.py`、`overrides/`、GitHub Actions） | Lua + Python + Actions |
-| `reverse-notes/` | `redfox-game/reverse-notes` | **逆向知识库**（协议结论、Lua 分析、IDA 记录）+ 解包/格式分析工具链 | Markdown + Python |
-| `game-admin/` | `redfox-game/game-admin` | 游戏后台管理面板（待建） | 待定 |
-| `reverse-notes/inputs/` | `redfox-game/reverse-notes` | 客户端原始输入与清单（APK / 解包产物不入 Git，大文件走本地或 Release） | 配置/脚本 |
+| 目录（本地） | GitHub 仓库 | 可见性 | 定位 | 技术栈 |
+|---|---|---|---|---|
+| `.`（本仓库） | `redfox-game/.github` | private（待收紧） | 组织门面、跨仓库索引、全局约定 | Markdown |
+| `game-server/` | `redfox-game/game-server` | private | 更新/账号/支付服（待迁入 `server` monorepo） | PHP 8.1 + webman |
+| `game/` | `redfox-game/game` | private | 游戏服 9100（待迁入 `server` monorepo） | PHP 8.1 + webman/GatewayWorker |
+| `game-shared/` | `redfox-game/game-shared` | private | 共享 PHP 库/迁移（待迁入 `server/libs/shared`） | PHP |
+| `client-res/` | `redfox-game/client-res` | private | **客户端 Lua 改动真源**（`src/data{1,3,4}`）+ 全量资源/IFS 打包与 Actions | Lua + Python + Actions |
+| `client-apk/` | `redfox-game/client-apk` | private | 客户端 APK 修改/签名/打包（原 `reverse-notes/thin-apk`） | Python + Android 工具链 |
+| `redfox-dist/` | `redfox-game/redfox-dist` | **public** | 公开产物仓库：`hosts`、APK/资源包 Release、校验清单 | 文本/Release |
+| `reverse-notes/` | `redfox-game/reverse-notes` | private | **逆向知识库**（协议结论、Lua 分析、IDA 记录）+ 分析工具 + `inputs/` 本地缓存 | Markdown + Python |
+| `unity-pipeline/` | `redfox-game/unity-pipeline` | private | Unity 2017.4.28f1 AssetBundle 构建工具 | C#/Python |
+| `luaharness/` | `redfox-game/luaharness` | private | 客户端 Lua 本地测试 harness | Lua |
 
 ## 3. 路由表（问题 → 去哪找）
 
@@ -41,8 +45,11 @@ APK/assets
 | 账号 / 数据库 | `game-server/docs/account.md`、`game-server/docs/database.md` |
 | 客户端与服务端差异矩阵 | `game-server/docs/client-server-compare.md` |
 | `.eifs` / VFS / AssetBundle 格式 | `reverse-notes/{eifs,vfs,assetbundle}/README.md` |
-| IFS 整包打包 / 更新下发 / 自动发版 | `client-mod/tools/build.py`、`client-mod/README.md`、`client-mod/.github/workflows/package-resource.yml` |
-| data1/3/4 相对原版改动 | `client-mod/src/`、`git -C client-mod diff baseline-1.0.83 -- src` |
+| IFS 整包打包 / 更新下发 / 自动发版 | `client-res/tools/build.py`、`client-res/README.md`、`client-res/.github/workflows/package-resource.yml` |
+| data1/3/4 相对原版改动 | `client-res/src/`、`git -C client-res diff baseline-1.0.83 -- src` |
+| 客户端 APK 打包 / 签名 / 瘦身 | `client-apk/README.md`、`client-apk/build.py` |
+| 公开 hosts / 公开 APK / 资源包下载 | `redfox-dist/hosts`、`redfox-dist/README.md`（GitHub Releases） |
+| 客户端原始输入 / 解包缓存 | `reverse-notes/inputs/README.md` |
 | 改包后的 Lua / 资源配置 | `reverse-notes/lua-analysis/`、`reverse-notes/vfs/` |
 | 消息 ID / 第三方单机版参考 | `reverse-notes/ref-impl/README.md`、`ref-impl/messages/msg_ids.md` |
 | 跨仓库总索引 | `docs/INDEX.md` |
@@ -52,11 +59,12 @@ APK/assets
 ## 4. 仓库边界与禁区
 
 - 不要把 APK、`.ifs`（2.4 GB）、`data*.bytes` 提交进 Git；大文件放 GitHub Release，仓库只放 `checksums.txt` 和拉取脚本。
+- 源码仓库一律 private；公开产物只走 `redfox-dist`（`hosts` + Release 产物 + 校验清单），不放源码/私钥/构建脚本。
 - 不要提交任何 `*.key` 私钥。
 - `game-server/app/protobuf/`（含 `game/Metadata/`）是 protoc 生成物，**不要手改**，改 `proto/` 后重新生成。
 - 不要跨仓库复制协议表；需要补充时在真源处改，另一侧只加链接。
 - 各子目录是独立仓库，根仓库只跟踪 README / AGENTS.md / docs / `.gitignore`。
-- **客户端 Lua 改动唯一入口是 `client-mod/src/`（data1/data3/data4 完整解包树）**，打包/发版统一走 `client-mod/tools/build.py` + GitHub Actions（推送 `version.json` 触发）；排查/修复优先改还原的服务端（`game-server/`、`game/`、`game-shared/`），不要为了绕过服务端问题随手改客户端 Lua。
+- **客户端 Lua 改动唯一入口是 `client-res/src/`（data1/data3/data4 完整解包树）**，打包/发版统一走 `client-res/tools/build.py` + GitHub Actions（推送 `version.json` 触发）；排查/修复优先改还原的服务端（`game-server/`、`game/`、`game-shared/`），不要为了绕过服务端问题随手改客户端 Lua。
 
 ## 5. 全局约定
 
@@ -76,9 +84,9 @@ composer cs:check        # PSR-12 检查
 php windows.php          # Windows 起全部进程
 php start.php start      # Linux/macOS
 
-# 资源解包 / 打包（产物不入 Git；完整流程见 client-mod/README.md）
+# 资源解包 / 打包（产物不入 Git；完整流程见 client-res/README.md）
 python reverse-notes/vfs/scripts/vfs_extract.py ...
-cd client-mod && python tools/build.py --base-ifs base_1.0.83.0.ifs --out dist --jobs 8
+cd client-res && python tools/build.py --base-ifs base_1.0.83.0.ifs --out dist --jobs 8
 ```
 
 ## 7. 调试环境事实

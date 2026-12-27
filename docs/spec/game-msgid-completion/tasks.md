@@ -7,7 +7,7 @@
 
 - [x] 0.1 确认 spec 第 8 节四项决策。
 - [x] 0.2 记录基线：`php tools/protocol_coverage.php --list`、`composer test`、`php tools/smoke_handlers.php`、`php tools/e2e_client.php`。
-- [x] 0.3 新增 `tools/gen_item_equip_slots.py`，解析 `client-mod/src/data3/table/item.lua`，生成 `config/item_equip_slots.php`。
+- [x] 0.3 新增 `tools/gen_item_equip_slots.py`，解析 `client-res/src/data3/table/item.lua`，生成 `config/item_equip_slots.php`。
   - 验证：`php -r "var_dump(count(require 'config/item_equip_slots.php'));"` 数量 > 0；抽样 111→1（eltSlot2）、115→0（eltSlot1）。
 - [x] 0.4 新增 `EquipService` 骨架与 `BagSyncFactory` 对 bag=2 的支持。
 

@@ -1,6 +1,6 @@
 # 目录与分层规范
 
-> 适用范围：`game-server`、`reverse-notes`、`client-mod`。
+> 适用范围：`game-server`、`reverse-notes`、`client-res`。
 > 本文是**契约**：新增文件先对照本表决定放哪里，放不下再讨论，不要就地开新目录。
 
 ## 1. 分层原则
@@ -117,12 +117,14 @@ php tools/protocol_coverage.php                                        # 未覆�
 
 ## 7. 跨仓库结构
 
-| 仓库 | 定位 | 允许放 | 禁止放 |
-|---|---|---|---|
-| `game-server` | 服务端实现（协议真源） | PHP、proto、迁移、测试、工具 | 客户端资源、APK |
-| `reverse-notes` | 逆向结论 + 工具 | 文档、解包/打包脚本、结构分析、原始输入清单（`inputs/`） | 可运行成品、官方资源包 |
-| `client-mod` | 客户端 Lua 改动 + 统一资源打包 | `src/` 完整解包树、`overrides/`、`tools/build.py`、`version.json`、Actions workflow | 二进制容器、APK |
-| `docs`（`.github`） | 全局索引与规范 | `INDEX.md`、`standards/` | 业务代码 |
+| 仓库 | 可见性 | 定位 | 允许放 | 禁止放 |
+|---|---|---|---|---|
+| `game-server` / `game` / `game-shared` | private | 服务端（迁移中，目标 `server` monorepo） | PHP、proto、迁移、测试、工具 | 客户端资源、APK |
+| `client-res` | private | 客户端 Lua 改动 + 全量资源/IFS 打包 | `src/` 完整解包树、`overrides/`、`tools/build.py`、`version.json`、Actions workflow | 二进制容器、APK |
+| `client-apk` | private | APK 修改/签名/打包 | `build.py`、签名脚本、公开证书、校验清单 | APK 本体、私钥 |
+| `redfox-dist` | **public** | 公开分发 | `hosts`、Release 产物、checksums/校验清单、README | 源码、私钥、构建脚本 |
+| `reverse-notes` | private | 逆向结论 + 工具 | 文档、分析脚本、结构分析、原始输入清单（`inputs/`） | 可运行成品、官方资源包 |
+| `docs`（`.github`） | private（待收紧） | 全局索引与规范 | `INDEX.md`、`standards/`、`AGENTS.md` | 业务代码 |
 
 ## 8. 迁移阶段
 

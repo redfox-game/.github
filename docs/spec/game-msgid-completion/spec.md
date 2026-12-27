@@ -2,9 +2,9 @@
 
 > 状态：待评审
 > 目标仓库：`game-server/`（PHP 8.1 + webman/Workerman + PostgreSQL）
-> 关联仓库：`client-mod/`（客户端 Lua 真源，用来确认回调字段与时序）
-> 验证客户端版本：以 `client-mod/src` 当前基线为准
-> 证据来源：`config/game_protocol.php`、`proto/external_message.proto`、`client-mod/src/**`、`database/migrations/*`
+> 关联仓库：`client-res/`（客户端 Lua 真源，用来确认回调字段与时序）
+> 验证客户端版本：以 `client-res/src` 当前基线为准
+> 证据来源：`config/game_protocol.php`、`proto/external_message.proto`、`client-res/src/**`、`database/migrations/*`
 
 ## 1. 背景与目标
 
@@ -69,7 +69,7 @@ C2G 唯一 msgid：448
 
 服务端没有 item 配置。装备穿戴必须知道 `res_id → 部位(1..6)`，否则替换装备时客户端无法移除旧件。
 
-- 新增 `tools/gen_item_equip_slots.py`：解析 `client-mod/src/data3/table/item.lua`。
+- 新增 `tools/gen_item_equip_slots.py`：解析 `client-res/src/data3/table/item.lua`。
 - 判定：行内包含 `itEquip`，且包含唯一 `eltSlot[1-6]`；行首整数即 `res_id`。
 - 生成 `config/item_equip_slots.php`：`return [res_id => slot, ...];`
 - `EquipService::slotOf(res_id)` 查表；查不到时回退 `0`（测试道具），并在日志 warning。

@@ -42,10 +42,11 @@
 | `.eifs` 封装 | `reverse-notes/eifs/README.md` |
 | VFS（`data*.bytes`） | `reverse-notes/vfs/README.md` |
 | AssetBundle | `reverse-notes/assetbundle/README.md` |
-| APK 瘦身 / 启动类 dex patch 绕过完整性校验（统一双 ABI 正式包） | `reverse-notes/thin-apk/README.md` |
+| APK 瘦身 / 启动类 dex patch 绕过完整性校验（统一双 ABI 正式包） | `client-apk/README.md` |
 | 第三方单机版参考（协议速览/缺口/已证伪路径） | `reverse-notes/ref-impl/README.md` |
 | 配置表解析与派生脚本 | `reverse-notes/ref-impl/scripts/` |
-| **客户端改动与资源打包/发版** | [client-mod/README.md](../client-mod/README.md)（`src/data{1,3,4}` + `tools/build.py` + Actions） |
+| **客户端改动与资源打包/发版** | [client-res/README.md](../client-res/README.md)（`src/data{1,3,4}` + `tools/build.py` + Actions） |
+| **公开 hosts / 公开产物下载** | [redfox-dist/README.md](../redfox-dist/README.md)（`hosts` + GitHub Releases） |
 
 ## 4. 服务端运维
 
