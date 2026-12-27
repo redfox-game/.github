@@ -124,7 +124,7 @@ php tools/protocol_coverage.php                                        # 未覆�
 | `client-apk` | private | APK 修改/签名/打包 | `build.py`、签名脚本、公开证书、校验清单 | APK 本体、私钥 |
 | `redfox-dist` | **public** | 公开分发 | `hosts`、Release 产物、checksums/校验清单、README | 源码、私钥、构建脚本 |
 | `reverse-notes` | private | 逆向结论 + 工具 | 文档、分析脚本、结构分析、原始输入清单（`inputs/`） | 可运行成品、官方资源包 |
-| `docs`（`.github`） | private（待收紧） | 全局索引与规范 | `INDEX.md`、`standards/`、`AGENTS.md` | 业务代码 |
+| `docs`（`.github`） | public | 全局索引与规范 | `INDEX.md`、`standards/`、`AGENTS.md` | 业务代码 |
 
 ## 8. 迁移阶段
 

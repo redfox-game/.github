@@ -23,7 +23,7 @@ APK/assets
 
 | 目录（本地） | GitHub 仓库 | 可见性 | 定位 | 技术栈 |
 |---|---|---|---|---|
-| `.`（本仓库） | `redfox-game/.github` | private（待收紧） | 组织门面、跨仓库索引、全局约定 | Markdown |
+| `.`（本仓库） | `redfox-game/.github` | public | 组织门面、跨仓库索引、全局约定 | Markdown |
 | `server/` | `redfox-game/server` | private | **服务端 monorepo**：`apps/gateway`（8085/41001/8787）+ `apps/game`（9100）+ `apps/admin`（webman+Vue 8788）+ `libs/shared` | PHP 8.1 + webman/Workerman + Vue 3 |
 | `client-res/` | `redfox-game/client-res` | private | **客户端 Lua 改动真源**（`src/data{1,3,4}`）+ 全量资源/IFS 打包与 Actions | Lua + Python + Actions |
 | `client-apk/` | `redfox-game/client-apk` | private | 客户端 APK 修改/签名/打包（原 `reverse-notes/thin-apk`） | Python + Android 工具链 |
